@@ -16,33 +16,35 @@ export default function PinnedSuiteSection() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      // Desktop: Pin section and scrub through all 4 HeartSync stages
-      mm.add('(min-width: 961px)', () => {
-        triggerRef.current = ScrollTrigger.create({
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: '+=280%',
-          pin: true,
-          scrub: 0.4,
-          anticipatePin: 1,
-          onUpdate: (self) => {
-            if (railFillRef.current) {
-              railFillRef.current.style.transform = `scaleY(${self.progress})`;
-            }
-            const nextIdx = Math.min(
-              SUITE_STAGES.length - 1,
-              Math.floor(self.progress * SUITE_STAGES.length)
-            );
-            setActiveIndex((prev) => (prev === nextIdx ? prev : nextIdx));
-          },
-        });
-      });
+      // Pin & scrub through all 4 HeartSync stages on Desktop, Tablet, AND Mobile
+      mm.add(
+        {
+          isDesktop: '(min-width: 961px)',
+          isCompact: '(max-width: 960px)',
+        },
+        (context) => {
+          const { isDesktop } = context.conditions;
 
-      mm.add('(max-width: 960px)', () => {
-        if (railFillRef.current) {
-          railFillRef.current.style.transform = 'scaleY(1)';
+          triggerRef.current = ScrollTrigger.create({
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: isDesktop ? '+=230%' : '+=190%',
+            pin: true,
+            scrub: 0.35,
+            anticipatePin: 1,
+            onUpdate: (self) => {
+              if (railFillRef.current) {
+                railFillRef.current.style.transform = `scaleY(${self.progress})`;
+              }
+              const nextIdx = Math.min(
+                SUITE_STAGES.length - 1,
+                Math.floor(self.progress * SUITE_STAGES.length)
+              );
+              setActiveIndex((prev) => (prev === nextIdx ? prev : nextIdx));
+            },
+          });
         }
-      });
+      );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -54,7 +56,7 @@ export default function PinnedSuiteSection() {
     if (st) {
       const targetProgress = (index + 0.15) / SUITE_STAGES.length;
       const targetScroll = st.start + (st.end - st.start) * targetProgress;
-      scrollTo(targetScroll, { duration: 0.9 });
+      scrollTo(targetScroll, { duration: 0.85 });
     }
   };
 
@@ -63,11 +65,22 @@ export default function PinnedSuiteSection() {
   return (
     <section id="suite" ref={sectionRef} className="suite-section">
       <div className="container">
+        <div className="suite-header suite-header-mobile">
+          <span className="eyebrow-pill">
+            <Heart size={13} color="#e6748e" fill="#e6748e" />
+            How HeartSync Works
+          </span>
+          <h2>
+            From first spark to{' '}
+            <span className="gradient-text">unforgettable date.</span>
+          </h2>
+        </div>
+
         <div className="suite-grid">
-          <div>
-            <div className="suite-header">
+          <div className="suite-left-col">
+            <div className="suite-header suite-header-desktop">
               <span className="eyebrow-pill">
-                <Heart size={13} />
+                <Heart size={13} color="#e6748e" fill="#e6748e" />
                 How HeartSync Works
               </span>
               <h2>

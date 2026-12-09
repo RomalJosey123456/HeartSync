@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { Heart } from 'lucide-react';
+import { HERO_MEDIA } from '../data/showcaseData';
 
 export default function HeroPortalSection() {
   const sectionRef = useRef(null);
+  const innerRef = useRef(null);
   const copyRef = useRef(null);
   const portalRef = useRef(null);
   const portalImgRef = useRef(null);
@@ -13,72 +15,88 @@ export default function HeroPortalSection() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(copyRef.current.children, {
-        y: 26,
+        y: 22,
         opacity: 0,
-        duration: 0.9,
+        duration: 0.85,
         stagger: 0.1,
         ease: 'power3.out',
       });
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.6,
-        },
+      const mm = gsap.matchMedia();
+
+      // Desktop portal expansion + floating parallax side cards
+      mm.add('(min-width: 961px)', () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: '+=55%',
+            pin: innerRef.current,
+            scrub: 0.5,
+            anticipatePin: 1,
+          },
+        });
+
+        tl.to(
+          copyRef.current,
+          { y: -72, opacity: 0.12, scale: 0.95, ease: 'none' },
+          0
+        )
+          .to(
+            portalRef.current,
+            { scale: 1.2, y: -36, borderRadius: '16px', ease: 'none' },
+            0
+          )
+          .to(portalImgRef.current, { scale: 1.1, ease: 'none' }, 0)
+          .to(
+            floatLeftRef.current,
+            { x: -95, y: -60, rotation: -13, opacity: 0.2, ease: 'none' },
+            0
+          )
+          .to(
+            floatRightRef.current,
+            { x: 95, y: -80, rotation: 13, opacity: 0.2, ease: 'none' },
+            0
+          );
       });
 
-      tl.to(
-        copyRef.current,
-        {
-          y: -90,
-          opacity: 0.12,
-          scale: 0.95,
-          ease: 'none',
-        },
-        0
-      )
-        .to(
-          portalRef.current,
-          {
-            scale: 1.24,
-            y: -48,
-            borderRadius: '16px',
-            ease: 'none',
+      // Tablet & Mobile: pinned portal expansion scaled to fit screen cleanly with zero overflow or dead gap
+      mm.add('(max-width: 960px)', () => {
+        gsap.set(portalRef.current, { scale: 0.9, borderRadius: '24px' });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: '+=45%',
+            pin: innerRef.current,
+            scrub: 0.45,
+            anticipatePin: 1,
           },
+        });
+
+        tl.to(
+          copyRef.current,
+          { y: -38, opacity: 0.18, scale: 0.96, ease: 'none' },
           0
         )
-        .to(
-          portalImgRef.current,
-          {
-            scale: 1.12,
-            ease: 'none',
-          },
-          0
-        )
-        .to(
-          floatLeftRef.current,
-          {
-            x: -110,
-            y: -70,
-            rotation: -14,
-            opacity: 0.25,
-            ease: 'none',
-          },
-          0
-        )
-        .to(
-          floatRightRef.current,
-          {
-            x: 110,
-            y: -95,
-            rotation: 14,
-            opacity: 0.25,
-            ease: 'none',
-          },
-          0
-        );
+          .to(
+            portalRef.current,
+            { scale: 1, y: -18, borderRadius: '16px', ease: 'none' },
+            0
+          )
+          .to(portalImgRef.current, { scale: 1.1, ease: 'none' }, 0)
+          .to(
+            floatLeftRef.current,
+            { x: -24, y: -28, rotation: -12, opacity: 0.15, ease: 'none' },
+            0
+          )
+          .to(
+            floatRightRef.current,
+            { x: 24, y: -32, rotation: 12, opacity: 0.15, ease: 'none' },
+            0
+          );
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -88,7 +106,7 @@ export default function HeroPortalSection() {
     <section id="hero" ref={sectionRef} className="hero-section">
       <div className="hero-ambient" aria-hidden="true" />
 
-      <div className="hero-sticky">
+      <div ref={innerRef} className="hero-pinned-inner">
         <div ref={copyRef} className="hero-copy">
           <span className="eyebrow-pill">
             <Heart size={13} color="#e6748e" fill="#e6748e" />
@@ -111,13 +129,13 @@ export default function HeroPortalSection() {
             className="hero-float-card hero-float-left"
             aria-hidden="true"
           >
-            <img src="/art/hs-boardwalk.jpg" alt="" />
+            <img src={HERO_MEDIA.leftFloat} alt="" />
           </div>
 
           <div ref={portalRef} className="hero-portal-frame">
             <img
               ref={portalImgRef}
-              src="/art/hs-hero.jpg"
+              src={HERO_MEDIA.main}
               alt="Young Malayali couple laughing by the Fort Kochi waterfront at sunset"
             />
             <div className="hero-portal-overlay">
@@ -127,7 +145,6 @@ export default function HeroPortalSection() {
                   Meera &amp; Arjun · Matched over Fort Kochi Sunset Walks · 98% Sync
                 </span>
               </div>
-              <span className="portal-badge">HeartSync Kerala</span>
             </div>
           </div>
 
@@ -136,7 +153,7 @@ export default function HeroPortalSection() {
             className="hero-float-card hero-float-right"
             aria-hidden="true"
           >
-            <img src="/art/hs-rooftop.jpg" alt="" />
+            <img src={HERO_MEDIA.rightFloat} alt="" />
           </div>
         </div>
       </div>

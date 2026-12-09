@@ -5,6 +5,12 @@ export const NAV_LINKS = [
   { id: 'community', label: 'Love Stories' },
 ];
 
+export const HERO_MEDIA = {
+  main: '/art/hs-hero.jpg',
+  leftFloat: '/art/kerala-nets-pastel.jpg',
+  rightFloat: '/art/kerala-coast-promenade.jpg',
+};
+
 export const SUITE_STAGES = [
   {
     id: 'rhythm',
@@ -14,13 +20,13 @@ export const SUITE_STAGES = [
     description:
       'HeartSync pairs your communication pace, weekend plans, and shared tastes — from monsoon drives to late-night Malayalam cinema — so every match feels effortless.',
     prompt:
-      '96% HeartSync Match · Both love Fort Kochi sunset walks, filter coffee & rainy evening drives',
+      '96% HeartSync Match · Both love sunset lake views, filter coffee & rainy evening drives',
     model: 'Sync Pulse · 96%',
     preset: 'Slow Burn',
     resolution: 'Kochi · 3.4 km',
     renderTime: 'Verified',
     accent: '#6bb1ad',
-    image: '/art/hs-hero.jpg',
+    image: '/art/kerala-vembanad-veranda.jpg',
     fallbackGradient:
       'linear-gradient(135deg, #6bb1ad 0%, #edecdb 55%, #e5a9a9 100%)',
   },
@@ -30,15 +36,15 @@ export const SUITE_STAGES = [
     title: 'Warm Icebreakers',
     subtitle: 'Skip the awkward small talk with guided audio sparks.',
     description:
-      'Share 20-second voice notes, your favorite Kochi cafe order, and playful prompts that turn a quick match into a genuine conversation.',
+      'Share 20-second voice notes, your favorite filter kaapi or sulaimani spot, and playful prompts that turn a match into genuine conversation.',
     prompt:
-      'Voice Note · "Best sulaimani spot in Fort Kochi — tell me yours and I’ll plan Saturday evening"',
+      'Voice Note · "Best filter kaapi spot in Kochi — tell me yours and I’ll plan Saturday evening"',
     model: 'Voice Spark',
     preset: 'Audio Intro',
     resolution: '22 sec clip',
     renderTime: 'Live Reply',
     accent: '#e6748e',
-    image: '/art/hs-coffee.jpg',
+    image: '/art/kerala-filter-kaapi.jpg',
     fallbackGradient:
       'linear-gradient(135deg, #a7bcbd 0%, #edecdb 50%, #e6748e 100%)',
   },
@@ -48,15 +54,15 @@ export const SUITE_STAGES = [
     title: 'Effortless First Dates',
     subtitle: 'Turn a great chat into a real Kerala memory in one tap.',
     description:
-      'Pick a shared mood — golden-hour walk by the Chinese fishing nets, Panampilly Nagar courtyard coffee, or a breezy Marine Drive evening.',
+      'Pick a shared mood — golden-hour walk by the backwaters, Panampilly Nagar courtyard coffee, or a breezy waterfront evening.',
     prompt:
-      'Date Plan Locked · Courtyard coffee at Fort Kochi & waterfront walk · Saturday 5:30 PM',
+      'Date Plan Locked · Sunset backwater promenade & coffee walk · Saturday 5:30 PM',
     model: 'Date Sync',
     preset: 'Golden Hour',
-    resolution: 'Fort Kochi',
+    resolution: 'Alleppey · Kochi',
     renderTime: 'Confirmed',
     accent: '#e5a9a9',
-    image: '/art/hs-boardwalk.jpg',
+    image: '/art/kerala-houseboat-calm.jpg',
     fallbackGradient:
       'linear-gradient(135deg, #e5a9a9 0%, #edecdb 55%, #6bb1ad 100%)',
   },
@@ -74,7 +80,7 @@ export const SUITE_STAGES = [
     resolution: '100% Real',
     renderTime: '24/7 Care',
     accent: '#6bb1ad',
-    image: '/art/hs-rooftop.jpg',
+    image: '/art/kerala-palm-meadows.jpg',
     fallbackGradient:
       'linear-gradient(135deg, #6bb1ad 0%, #a7bcbd 45%, #e6748e 100%)',
   },
@@ -82,65 +88,65 @@ export const SUITE_STAGES = [
 
 export const BENTO_COLUMNS = [
   {
-    speed: -36,
+    speed: -22,
     items: [
       {
         title: 'Fort Kochi Sunsets',
         tag: 'Kochi Classics',
         model: '98% Sync',
-        image: '/art/hs-hero.jpg',
+        image: '/art/kerala-nets-sunset.jpg',
         aspect: 'aspect-tall',
-        prompt: 'Sea breeze by the Chinese fishing nets and golden dusk skies',
+        prompt: 'Sea breeze by the Chinese fishing nets and glowing amber dusk skies',
       },
       {
-        title: 'Panampilly Cafe Dates',
-        tag: 'Coffee Lovers',
-        model: '95% Sync',
-        image: '/art/hs-coffee.jpg',
-        aspect: 'aspect-square',
-        prompt: 'Sunlit courtyard tables, iced coffee, and two hours flying by',
-      },
-    ],
-  },
-  {
-    speed: 44,
-    items: [
-      {
-        title: 'Princess Street Strolls',
-        tag: 'Heritage Vibes',
-        model: '96% Sync',
-        image: '/art/hs-boardwalk.jpg',
-        aspect: 'aspect-square',
-        prompt: 'Pastel heritage lanes, bougainvillea shade, and candid laughs',
-      },
-      {
-        title: 'Alleppey Backwaters',
+        title: 'Alleppey Houseboats',
         tag: 'Slow Evenings',
         model: '99% Sync',
-        image: '/art/hs-rooftop.jpg',
-        aspect: 'aspect-tall',
-        prompt: 'Quiet palm-lined waters glowing under cotton-candy twilight',
+        image: '/art/kerala-alleppey-boats.jpg',
+        aspect: 'aspect-square',
+        prompt: 'Calm palm-lined backwaters reflecting golden sunset light',
       },
     ],
   },
   {
-    speed: -28,
+    speed: 26,
     items: [
       {
-        title: 'Varkala Cliff Sunsets',
+        title: 'Varkala Cliff Breezes',
         tag: 'Coastal Escapes',
         model: '97% Sync',
-        image: '/art/hs-varkala.jpg',
-        aspect: 'aspect-tall',
-        prompt: 'Red cliff views, ocean breeze, and golden-hour conversations',
+        image: '/art/kerala-varkala-cove.jpg',
+        aspect: 'aspect-square',
+        prompt: 'Turquoise Arabian Sea waves below breezy red cliff cafes',
       },
       {
-        title: 'Munnar Misty Mornings',
+        title: 'Kovalam Lighthouse',
+        tag: 'Golden Hour',
+        model: '96% Sync',
+        image: '/art/kerala-kovalam-lighthouse.jpg',
+        aspect: 'aspect-tall',
+        prompt: 'Iconic lighthouse views, warm sand, and unhurried sunset walks',
+      },
+    ],
+  },
+  {
+    speed: -18,
+    items: [
+      {
+        title: 'Munnar Misty Trails',
         tag: 'Hill Drives',
+        model: '95% Sync',
+        image: '/art/kerala-munnar-hills.jpg',
+        aspect: 'aspect-tall',
+        prompt: 'Emerald tea hills wrapped in morning mist and warm chaya stops',
+      },
+      {
+        title: 'Wayanad Monsoon Escapes',
+        tag: 'Adventure',
         model: '94% Sync',
-        image: '/art/hs-munnar.jpg',
+        image: '/art/kerala-wayanad-falls.jpg',
         aspect: 'aspect-square',
-        prompt: 'Steaming tea cups above misty green hills at sunrise',
+        prompt: 'Lush forest waterfalls and spontaneous weekend road trips',
       },
     ],
   },
@@ -161,15 +167,9 @@ export const MARQUEE_ROW_TOP = [
   },
   {
     title: 'Sneha & Rahul',
-    creator: 'Kochi Biennale stroll · 11 months',
+    creator: 'Kochi Biennale courtyard · 11 months',
     model: '97% Sync',
     image: '/art/hs-biennale.jpg',
-  },
-  {
-    title: 'Neha & Rohith',
-    creator: 'Alleppey twilight boat · 10 months',
-    model: '95% Sync',
-    image: '/art/hs-rooftop.jpg',
   },
 ];
 
@@ -187,9 +187,9 @@ export const MARQUEE_ROW_BOTTOM = [
     image: '/art/hs-boardwalk.jpg',
   },
   {
-    title: 'Meera & Arjun',
-    creator: 'Fort Kochi sunset · 14 months',
-    model: '97% Sync',
-    image: '/art/hs-hero.jpg',
+    title: 'Neha & Rohith',
+    creator: 'Alleppey twilight boat · 10 months',
+    model: '95% Sync',
+    image: '/art/hs-rooftop.jpg',
   },
 ];

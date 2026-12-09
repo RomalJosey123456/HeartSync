@@ -16,7 +16,7 @@ export default function VelocityMarqueeSection({ onOpenJoin }) {
     if (prefersReducedMotion) return;
 
     let topX = 0;
-    let bottomX = -50;
+    let bottomX = -25;
     let smoothedBoost = 0;
 
     const tick = (_, deltaTime) => {
@@ -26,15 +26,15 @@ export default function VelocityMarqueeSection({ onOpenJoin }) {
 
       smoothedBoost += (clampedBoost - smoothedBoost) * 0.08;
 
-      const baseSpeed = 2.6;
-      topX -= (baseSpeed + Math.abs(smoothedBoost) * 2.2) * dt;
-      bottomX += (baseSpeed * 0.85 + Math.abs(smoothedBoost) * 2.0) * dt;
+      const baseSpeed = 1.45; // % per second across 4x track (wraps seamlessly at 25%)
+      topX -= (baseSpeed + Math.abs(smoothedBoost) * 1.35) * dt;
+      bottomX += (baseSpeed * 0.88 + Math.abs(smoothedBoost) * 1.25) * dt;
 
-      if (topX <= -50) topX += 50;
-      if (topX > 0) topX -= 50;
+      if (topX <= -25) topX += 25;
+      if (topX > 0) topX -= 25;
 
-      if (bottomX >= 0) bottomX -= 50;
-      if (bottomX < -50) bottomX += 50;
+      if (bottomX >= 0) bottomX -= 25;
+      if (bottomX < -25) bottomX += 25;
 
       if (topTrackRef.current) {
         topTrackRef.current.style.transform = `translate3d(${topX}%, 0, 0)`;
@@ -48,8 +48,19 @@ export default function VelocityMarqueeSection({ onOpenJoin }) {
     return () => gsap.ticker.remove(tick);
   }, [velocityRef]);
 
-  const topItems = [...MARQUEE_ROW_TOP, ...MARQUEE_ROW_TOP];
-  const bottomItems = [...MARQUEE_ROW_BOTTOM, ...MARQUEE_ROW_BOTTOM];
+  // 4x repeat ensures seamless infinite coverage even on ultrawide 4K screens
+  const topItems = [
+    ...MARQUEE_ROW_TOP,
+    ...MARQUEE_ROW_TOP,
+    ...MARQUEE_ROW_TOP,
+    ...MARQUEE_ROW_TOP,
+  ];
+  const bottomItems = [
+    ...MARQUEE_ROW_BOTTOM,
+    ...MARQUEE_ROW_BOTTOM,
+    ...MARQUEE_ROW_BOTTOM,
+    ...MARQUEE_ROW_BOTTOM,
+  ];
 
   return (
     <section id="community" className="community-section">

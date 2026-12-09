@@ -4,20 +4,10 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const SmoothScrollContext = createContext(null);
 
-/**
- * Industry-standard smooth scroll manager (Lenis + GSAP ScrollTrigger).
- *
- * Key architectural practices:
- * 1. Single RAF loop: GSAP's ticker drives Lenis, preventing frame drift between
- *    smooth scroll interpolation and ScrollTrigger pin/scrub calculations.
- * 2. Zero React re-renders on scroll: global progress & velocity are written to
- *    DOM CSS variables and refs rather than React state.
- * 3. Accessibility: respects prefers-reduced-motion.
- * 4. Layout stability: refreshes ScrollTrigger after fonts and images settle.
- */
 export function SmoothScrollProvider({ children }) {
   const lenisRef = useRef(null);
   const velocityRef = useRef(0);
@@ -33,18 +23,17 @@ export function SmoothScrollProvider({ children }) {
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 0.95,
-      touchMultiplier: 1.6,
+      touchMultiplier: 1.5,
     });
 
     lenisRef.current = lenis;
 
-    // Sync Lenis scroll position directly to GSAP ScrollTrigger
     const handleScroll = ({ progress, velocity }) => {
       velocityRef.current = velocity;
       document.documentElement.style.setProperty(
@@ -56,15 +45,41 @@ export function SmoothScrollProvider({ children }) {
 
     lenis.on('scroll', handleScroll);
 
-    // Drive Lenis from GSAP's single unified ticker
+    // Fallback native scroll tracker for touch devices so progress & marquee velocity stay live
+    let lastScrollY = window.scrollY;
+    let lastTime = performance.now();
+    const handleNativeTouchScroll = () => {
+      const now = performance.now();
+      const dt = Math.max(16, now - lastTime);
+      const dy = window.scrollY - lastScrollY;
+      lastScrollY = window.scrollY;
+      lastTime = now;
+
+      if (Math.abs(velocityRef.current) < 0.05 && Math.abs(dy) > 0) {
+        velocityRef.current = (dy / dt) * 18;
+      }
+
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      document.documentElement.style.setProperty(
+        '--scroll-progress',
+        String(progress.toFixed(4))
+      );
+    };
+    window.addEventListener('scroll', handleNativeTouchScroll, { passive: true });
+
     const tick = (time) => {
       lenis.raf(time * 1000);
+      // Gently decay fallback touch velocity when finger stops
+      velocityRef.current *= 0.94;
     };
 
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // Refresh ScrollTrigger once fonts and assets have settled
     const refreshTriggers = () => ScrollTrigger.refresh();
     window.addEventListener('load', refreshTriggers);
     if (document.fonts && document.fonts.ready) {
@@ -73,6 +88,7 @@ export function SmoothScrollProvider({ children }) {
 
     return () => {
       window.removeEventListener('load', refreshTriggers);
+      window.removeEventListener('scroll', handleNativeTouchScroll);
       gsap.ticker.remove(tick);
       lenis.off('scroll', handleScroll);
       lenis.destroy();
@@ -84,7 +100,7 @@ export function SmoothScrollProvider({ children }) {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(target, {
         offset: 0,
-        duration: 1.2,
+        duration: 1.1,
         ...options,
       });
     } else if (typeof target === 'string') {
