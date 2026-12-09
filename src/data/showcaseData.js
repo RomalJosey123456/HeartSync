@@ -15,6 +15,7 @@ export const SUITE_STAGES = [
   {
     id: 'rhythm',
     eyebrow: '01 / COMPATIBILITY PULSE',
+    calendarDate: 'DAY 01 · FIRST SPARK',
     title: 'Vibe-First Matching',
     subtitle: 'Beyond surface swipes — built around real Malayali warmth.',
     description:
@@ -33,6 +34,7 @@ export const SUITE_STAGES = [
   {
     id: 'voice',
     eyebrow: '02 / VOICE & PROMPTS',
+    calendarDate: 'DAY 02 · VOICE NOTE',
     title: 'Warm Icebreakers',
     subtitle: 'Skip the awkward small talk with guided audio sparks.',
     description:
@@ -51,6 +53,7 @@ export const SUITE_STAGES = [
   {
     id: 'date-ideas',
     eyebrow: '03 / CURATED MEETUPS',
+    calendarDate: 'DAY 05 · FIRST DATE',
     title: 'Effortless First Dates',
     subtitle: 'Turn a great chat into a real memory in one tap.',
     description:
@@ -69,6 +72,7 @@ export const SUITE_STAGES = [
   {
     id: 'safety',
     eyebrow: '04 / TRUSTED CIRCLE',
+    calendarDate: 'ALWAYS · TRUSTED CIRCLE',
     title: 'Verified & Safe',
     subtitle: 'Real people, real intentions, zero ghosting fatigue.',
     description:

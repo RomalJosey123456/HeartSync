@@ -460,10 +460,12 @@ img {
    ========================================================= */
 .suite-section {
   position: relative;
-  min-height: 100svh;
-  padding: 64px 0 48px;
+  height: 100svh;
+  min-height: 580px;
+  padding: 96px 0 28px;
   display: flex;
   align-items: center;
+  overflow: clip;
   background:
     radial-gradient(50% 50% at 80% 35%, rgba(230, 116, 142, 0.2) 0%, transparent 70%),
     radial-gradient(45% 50% at 15% 70%, rgba(107, 177, 173, 0.22) 0%, transparent 70%),
@@ -562,70 +564,98 @@ img {
   line-height: 1.15;
 }
 
-.step-desc {
-  font-size: 0.86rem;
-  color: var(--text-secondary);
-  line-height: 1.48;
-  max-height: 0;
-  opacity: 0;
+/* Zero-jerk symmetric CSS grid accordion: closing 1fr->0fr and opening 0fr->1fr sum to constant height */
+.step-desc-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.34s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.suite-step-card.active .step-desc-grid {
+  grid-template-rows: 1fr;
+}
+
+.step-desc-inner {
   overflow: hidden;
-  transition: max-height 0.35s ease, opacity 0.35s ease, margin-top 0.35s ease;
+}
+
+.step-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  padding-top: 6px;
+  height: 66px;
+  opacity: 0;
+  transition: opacity 0.26s ease;
 }
 
 .suite-step-card.active .step-desc {
-  max-height: 110px;
   opacity: 1;
-  margin-top: 5px;
 }
 
-/* Right App Preview Viewport */
-.studio-viewport {
-  border-radius: var(--radius-xl);
-  background: var(--bg-glass-strong);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    0 24px 64px rgba(42, 76, 80, 0.16),
-    0 8px 24px rgba(230, 116, 142, 0.12);
-  overflow: hidden;
-  backdrop-filter: blur(16px);
+/* Right 3D Spiral Desk-Calendar Flip-Up Pad */
+.calendar-pad-wrap {
+  position: relative;
+  padding-bottom: 14px;
 }
 
-.studio-topbar {
+.calendar-binder {
+  position: relative;
+  z-index: 50;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: linear-gradient(
+    90deg,
+    rgba(235, 245, 244, 0.97) 0%,
+    rgba(252, 250, 242, 0.99) 50%,
+    rgba(250, 234, 236, 0.97) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-bottom: 1.5px solid rgba(26, 51, 55, 0.1);
+  padding: 13px 18px 14px;
+  box-shadow: 0 6px 18px rgba(42, 76, 80, 0.08);
+}
+
+/* Spiral rings straddle the exact hinge seam above both binder (50) and flipping deck (65) */
+.calendar-rings-seam {
+  position: relative;
+  height: 0;
+  z-index: 75;
+  pointer-events: none;
+}
+
+.calendar-rings {
+  width: 82%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.calendar-rings span {
+  width: 10px;
+  height: 17px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e6748e 0%, #a7bcbd 52%, #6bb1ad 100%);
+  border: 2px solid #fffdf9;
+  box-shadow: 0 3px 7px rgba(26, 51, 55, 0.22);
+}
+
+.calendar-binder-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border-subtle);
-  background: linear-gradient(
-    90deg,
-    rgba(107, 177, 173, 0.12),
-    rgba(237, 236, 219, 0.3),
-    rgba(229, 169, 169, 0.16)
-  );
+  gap: 10px;
 }
 
-.studio-dots {
-  display: flex;
-  gap: 6px;
-}
-
-.studio-dots span:nth-child(1) {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--veranda-blue);
-}
-.studio-dots span:nth-child(2) {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--melon);
-}
-.studio-dots span:nth-child(3) {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--cupid-pink);
+.calendar-date-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
 }
 
 .studio-model-pill {
@@ -639,38 +669,130 @@ img {
   white-space: nowrap;
 }
 
+.calendar-deck {
+  position: relative;
+  z-index: 65;
+  display: grid;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.calendar-sheet {
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  box-shadow:
+    0 20px 50px rgba(42, 76, 80, 0.14),
+    0 6px 18px rgba(230, 116, 142, 0.09);
+  transition:
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.56s cubic-bezier(0.32, 0.04, 0.24, 1),
+    box-shadow 0.5s ease;
+}
+
+.sheet-front {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  background: rgba(255, 253, 249, 0.99);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-top: none;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.sheet-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  background: linear-gradient(
+    180deg,
+    #fcf9f0 0%,
+    #f3ece0 55%,
+    #f5dfe3 100%
+  );
+  border: 1px solid rgba(230, 116, 142, 0.25);
+  transform: rotateX(180deg);
+  backface-visibility: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 18px 36px rgba(26, 51, 55, 0.08);
+}
+
+/* Active top sheet sits flat and crisp on the calendar stand */
+.calendar-sheet.active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotateX(0deg);
+}
+
+/* Flipped-up sheet swings out toward viewer and UP over the top spiral rings (+rotateX) */
+.calendar-sheet.flipped-up {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, -4px, 0) rotateX(132deg);
+  box-shadow: 0 -24px 54px rgba(26, 51, 55, 0.22);
+  transition:
+    transform 0.68s cubic-bezier(0.32, 0.06, 0.22, 1),
+    opacity 0.28s ease-in 0.34s;
+}
+
+/* Upcoming calendar pages neatly stacked beneath */
+.calendar-sheet.upcoming-next {
+  opacity: 1;
+  pointer-events: none;
+  transform: translate3d(0, 6px, -18px) scale(0.98);
+}
+
+.calendar-sheet.upcoming-deep {
+  opacity: 0.9;
+  pointer-events: none;
+  transform: translate3d(0, 12px, -36px) scale(0.96);
+}
+
+.sheet-flip-lighting {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(26, 51, 55, 0.16) 0%,
+    rgba(255, 255, 255, 0.1) 35%,
+    rgba(255, 255, 255, 0.55) 100%
+  );
+  transition: opacity 0.45s ease;
+}
+
+.calendar-sheet.flipped-up .sheet-flip-lighting {
+  opacity: 0.85;
+}
+
 .studio-canvas {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: clamp(220px, 37svh, 335px);
   overflow: hidden;
   background: var(--lychee);
 }
 
-.studio-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transform: scale(1.06);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.studio-slide.active {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.studio-slide img {
+.studio-canvas img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
 .studio-hud {
+  flex: 1;
   padding: 15px 18px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 11px;
   border-top: 1px solid var(--border-subtle);
 }
@@ -1202,12 +1324,12 @@ img {
   }
 
   .mobile-active-stage-card {
+    min-height: 86px;
     padding: 10px 13px;
     border-radius: 15px;
     background: rgba(255, 253, 249, 0.94);
     border: 1px solid rgba(230, 116, 142, 0.38);
     box-shadow: 0 10px 24px rgba(107, 177, 173, 0.14);
-    animation: stageCardIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .mobile-active-stage-card .step-eyebrow {
@@ -1242,12 +1364,33 @@ img {
     display: block;
   }
 
-  .studio-viewport {
-    border-radius: 20px;
+  .calendar-pad-wrap {
+    padding-bottom: 10px;
   }
 
-  .studio-topbar {
-    padding: 7px 12px;
+  .calendar-binder {
+    border-radius: 20px 20px 0 0;
+    padding: 9px 12px 10px;
+  }
+
+  .calendar-rings {
+    width: 84%;
+  }
+
+  .calendar-rings span {
+    width: 8px;
+    height: 13px;
+  }
+
+  .calendar-date-chip {
+    font-size: 0.66rem;
+    gap: 5px;
+  }
+
+  .calendar-sheet,
+  .sheet-front,
+  .sheet-back {
+    border-radius: 0 0 20px 20px;
   }
 
   .studio-canvas {
@@ -1297,6 +1440,7 @@ img {
     }
 
     .mobile-active-stage-card {
+      min-height: 102px;
       padding: 15px 18px;
     }
 

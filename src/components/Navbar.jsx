@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Heart, ArrowUpRight } from 'lucide-react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { NAV_LINKS } from '../data/showcaseData';
 import { useSmoothScroll } from '../scroll/SmoothScrollProvider';
 
@@ -10,27 +9,30 @@ export default function Navbar({ onOpenJoin }) {
   const [activeId, setActiveId] = useState('hero');
 
   useEffect(() => {
-    const onScroll = () => {
+    const updateOnScroll = () => {
       setScrolled(window.scrollY > 36);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
 
-    const triggers = NAV_LINKS.map(({ id }) => {
-      const el = document.getElementById(id);
-      if (!el) return null;
-      return ScrollTrigger.create({
-        trigger: el,
-        start: 'top 45%',
-        end: 'bottom 45%',
-        onEnter: () => setActiveId(id),
-        onEnterBack: () => setActiveId(id),
-      });
-    }).filter(Boolean);
+      // Live bounding-rect check works accurately across GSAP pin-spacers
+      const threshold = window.innerHeight * 0.42;
+      let current = NAV_LINKS[0].id;
+      for (const { id } of NAV_LINKS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= threshold) {
+          current = id;
+        }
+      }
+      setActiveId((prev) => (prev === current ? prev : current));
+    };
+
+    updateOnScroll();
+    window.addEventListener('scroll', updateOnScroll, { passive: true });
+    window.addEventListener('resize', updateOnScroll, { passive: true });
 
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      triggers.forEach((t) => t.kill());
+      window.removeEventListener('scroll', updateOnScroll);
+      window.removeEventListener('resize', updateOnScroll);
     };
   }, []);
 
