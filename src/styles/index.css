@@ -863,11 +863,13 @@ img {
 .bento-model {
   font-size: 0.72rem;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(8px);
   color: #fff;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .bento-card h3 {
@@ -917,7 +919,7 @@ img {
 
 .marquee-card {
   position: relative;
-  width: 320px;
+  width: 360px;
   aspect-ratio: 16 / 10;
   border-radius: 20px;
   overflow: hidden;
@@ -946,6 +948,7 @@ img {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
+  gap: 10px;
   color: #fff;
 }
 
