@@ -213,47 +213,40 @@ export default function PinnedSuiteSection() {
                     style={{ zIndex: (SUITE_STAGES.length - idx) * 10 }}
                     aria-hidden={idx !== activeIndex}
                   >
-                    <div className="sheet-front">
-                      <div
-                        className="studio-canvas"
-                        style={{ background: stage.fallbackGradient }}
-                      >
-                        <img src={stage.image} alt={stage.title} />
-                      </div>
-
-                      <div className="studio-hud">
-                        <div className="studio-prompt-box">
-                          <MessageCircleHeart
-                            size={15}
-                            color="#e6748e"
-                            style={{ flexShrink: 0 }}
-                          />
-                          <span>{stage.prompt}</span>
-                        </div>
-
-                        <div className="studio-metrics">
-                          <div className="metric-chip">
-                            <div className="metric-label">Pace</div>
-                            <div className="metric-value">{stage.preset}</div>
-                          </div>
-                          <div className="metric-chip">
-                            <div className="metric-label">Detail</div>
-                            <div className="metric-value">{stage.resolution}</div>
-                          </div>
-                          <div className="metric-chip">
-                            <div className="metric-label">Status</div>
-                            <div className="metric-value">{stage.renderTime}</div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="sheet-flip-lighting" aria-hidden="true" />
+                    <div
+                      className="studio-canvas"
+                      style={{ background: stage.fallbackGradient }}
+                    >
+                      <img src={stage.image} alt={stage.title} />
                     </div>
 
-                    {/* Warm cream cardstock backside visible as the sheet flips past 90deg */}
-                    <div className="sheet-back" aria-hidden="true">
-                      <Heart size={28} color="rgba(230, 116, 142, 0.28)" />
+                    <div className="studio-hud">
+                      <div className="studio-prompt-box">
+                        <MessageCircleHeart
+                          size={15}
+                          color="#e6748e"
+                          style={{ flexShrink: 0 }}
+                        />
+                        <span>{stage.prompt}</span>
+                      </div>
+
+                      <div className="studio-metrics">
+                        <div className="metric-chip">
+                          <div className="metric-label">Pace</div>
+                          <div className="metric-value">{stage.preset}</div>
+                        </div>
+                        <div className="metric-chip">
+                          <div className="metric-label">Detail</div>
+                          <div className="metric-value">{stage.resolution}</div>
+                        </div>
+                        <div className="metric-chip">
+                          <div className="metric-label">Status</div>
+                          <div className="metric-value">{stage.renderTime}</div>
+                        </div>
+                      </div>
                     </div>
+
+                    <div className="sheet-flip-lighting" aria-hidden="true" />
                   </article>
                 );
               })}
