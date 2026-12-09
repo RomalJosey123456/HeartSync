@@ -5,9 +5,12 @@ import { Heart, MessageCircleHeart } from 'lucide-react';
 import { SUITE_STAGES } from '../data/showcaseData';
 import { useSmoothScroll } from '../scroll/SmoothScrollProvider';
 
+const MOBILE_SHORT_LABELS = ['01 Vibe', '02 Voice', '03 Dates', '04 Safe'];
+
 export default function PinnedSuiteSection() {
   const sectionRef = useRef(null);
   const railFillRef = useRef(null);
+  const mobileBarFillRef = useRef(null);
   const triggerRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const { scrollTo } = useSmoothScroll();
@@ -16,7 +19,6 @@ export default function PinnedSuiteSection() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      // Pin & scrub through all 4 HeartSync stages on Desktop, Tablet, AND Mobile
       mm.add(
         {
           isDesktop: '(min-width: 961px)',
@@ -28,13 +30,16 @@ export default function PinnedSuiteSection() {
           triggerRef.current = ScrollTrigger.create({
             trigger: sectionRef.current,
             start: 'top top',
-            end: isDesktop ? '+=230%' : '+=190%',
+            end: isDesktop ? '+=230%' : '+=210%',
             pin: true,
             scrub: 0.35,
             anticipatePin: 1,
             onUpdate: (self) => {
               if (railFillRef.current) {
                 railFillRef.current.style.transform = `scaleY(${self.progress})`;
+              }
+              if (mobileBarFillRef.current) {
+                mobileBarFillRef.current.style.transform = `scaleX(${self.progress})`;
               }
               const nextIdx = Math.min(
                 SUITE_STAGES.length - 1,
@@ -65,18 +70,47 @@ export default function PinnedSuiteSection() {
   return (
     <section id="suite" ref={sectionRef} className="suite-section">
       <div className="container">
-        <div className="suite-header suite-header-mobile">
-          <span className="eyebrow-pill">
-            <Heart size={13} color="#e6748e" fill="#e6748e" />
-            How HeartSync Works
-          </span>
-          <h2>
-            From first spark to{' '}
-            <span className="gradient-text">unforgettable date.</span>
-          </h2>
+        {/* Mobile & Tablet Compact Header + Horizontal Scrubber + Full Readable Stage Card */}
+        <div className="suite-mobile-top">
+          <div className="suite-header suite-header-mobile">
+            <span className="eyebrow-pill">
+              <Heart size={12} color="#e6748e" fill="#e6748e" />
+              How HeartSync Works
+            </span>
+            <h2>
+              From first spark to{' '}
+              <span className="gradient-text">unforgettable date.</span>
+            </h2>
+          </div>
+
+          <div className="mobile-stage-pills" role="tablist" aria-label="How HeartSync Works steps">
+            {SUITE_STAGES.map((stage, idx) => (
+              <button
+                key={stage.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === activeIndex}
+                className={`mobile-stage-pill ${idx === activeIndex ? 'active' : ''}`}
+                onClick={() => jumpToStage(idx)}
+              >
+                {MOBILE_SHORT_LABELS[idx]}
+              </button>
+            ))}
+          </div>
+
+          <div className="mobile-rail-track" aria-hidden="true">
+            <div ref={mobileBarFillRef} className="mobile-rail-fill" />
+          </div>
+
+          <div key={activeStage.id} className="mobile-active-stage-card">
+            <div className="step-eyebrow">{activeStage.eyebrow}</div>
+            <div className="step-title">{activeStage.title}</div>
+            <p className="mobile-active-desc">{activeStage.description}</p>
+          </div>
         </div>
 
         <div className="suite-grid">
+          {/* Desktop Left Column */}
           <div className="suite-left-col">
             <div className="suite-header suite-header-desktop">
               <span className="eyebrow-pill">
@@ -112,6 +146,7 @@ export default function PinnedSuiteSection() {
             </div>
           </div>
 
+          {/* Live Cross-Fading Studio Viewport */}
           <div className="studio-viewport">
             <div className="studio-topbar">
               <div className="studio-dots" aria-hidden="true">
@@ -137,7 +172,7 @@ export default function PinnedSuiteSection() {
             <div className="studio-hud">
               <div className="studio-prompt-box">
                 <MessageCircleHeart
-                  size={16}
+                  size={15}
                   color="#e6748e"
                   style={{ flexShrink: 0 }}
                 />
